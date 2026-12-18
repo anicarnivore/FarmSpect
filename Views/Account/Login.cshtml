@@ -1,0 +1,71 @@
+@model FarmSpect.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <h1 class="h4 fw-bold mb-1">Log in</h1>
+        <p class="text-muted small mb-3">Sign in to your FarmSpect account.</p>
+
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body p-4">
+                <form asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <input id="loginEmail" asp-for="Email" class="form-control" autocomplete="username" placeholder="you@farmspect.ph" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label fw-semibold"></label>
+                        <input id="loginPassword" asp-for="Password" class="form-control" autocomplete="current-password" placeholder="Password" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label small">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 mb-2" style="background-color:#1b6b3a;border-color:#1b6b3a;">Log in</button>
+                    <div class="text-center small">
+                        <a asp-action="Register" class="text-decoration-none">Create an account</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white small fw-bold">Demo Accounts (password: FarmSpectGroup11!)</div>
+            <div class="list-group list-group-flush">
+                <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between small" onclick="fillDemo('farmer.car@farmspect.ph')">
+                    <span>Verified Producer (CAR)</span><span class="text-muted">farmer.car@farmspect.ph</span>
+                </button>
+                <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between small" onclick="fillDemo('farmer.pending@farmspect.ph')">
+                    <span>Pending Producer</span><span class="text-muted">farmer.pending@farmspect.ph</span>
+                </button>
+                <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between small" onclick="fillDemo('admin@farmspect.ph')">
+                    <span>Administrator</span><span class="text-muted">admin@farmspect.ph</span>
+                </button>
+                <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between small" onclick="fillDemo('buyer.ncr@farmspect.ph')">
+                    <span>Buyer / Viewer</span><span class="text-muted">buyer.ncr@farmspect.ph</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function fillDemo(email) {
+            document.getElementById("loginEmail").value = email;
+            document.getElementById("loginPassword").value = "FarmSpectGroup11!";
+        }
+    </script>
+}
