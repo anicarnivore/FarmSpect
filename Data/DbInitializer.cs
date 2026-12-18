@@ -138,12 +138,12 @@ public static class DbInitializer
                 new PriceLog { ProducerId = r3Farmer.Id, CropId = crops["Red Onion"].Id, PricePerKg = 85, City = "San Jose City", Region = "Region III", Status = "Active", CreatedAt = now.AddHours(-10) },
                 new PriceLog { ProducerId = r3Farmer.Id, CropId = crops["Red Onion"].Id, PricePerKg = 92, City = "Bongabon", Region = "Region III", Status = "Active", CreatedAt = now.AddHours(-6) },
                 new PriceLog { ProducerId = r3Farmer.Id, CropId = crops["Red Onion"].Id, PricePerKg = 98, City = "San Jose City", Region = "Region III", Status = "Active", CreatedAt = now.AddHours(-3) },
-                new PriceLog { ProducerId = r4aFarmer.Id, CropId = crops["Red Onion"].Id, PricePerKg = 115, City = "Lipa", Region = "Region IV-A", Status = "Active", CreatedAt = now.AddHours(-4) },
+                new PriceLog { ProducerId = r4aFarmer.Id, CropId = crops["Red Onion"].Id, PricePerKg = 115, City = "Lipa City", Region = "Region IV-A", Status = "Active", CreatedAt = now.AddHours(-4) },
                 new PriceLog { ProducerId = admin.Id, CropId = crops["Red Onion"].Id, PricePerKg = 145, City = "Manila", Region = "NCR", Status = "Active", CreatedAt = now.AddHours(-2) },
                 // Tomato across CAR, Region IV-A, NCR
                 new PriceLog { ProducerId = carFarmer.Id, CropId = crops["Tomato"].Id, PricePerKg = 35, City = "La Trinidad", Region = "CAR", Status = "Active", CreatedAt = now.AddHours(-8) },
                 new PriceLog { ProducerId = r4aFarmer.Id, CropId = crops["Tomato"].Id, PricePerKg = 45, City = "Tagaytay", Region = "Region IV-A", Status = "Active", CreatedAt = now.AddHours(-5) },
-                new PriceLog { ProducerId = r4aFarmer.Id, CropId = crops["Tomato"].Id, PricePerKg = 50, City = "Lucena", Region = "Region IV-A", Status = "Active", CreatedAt = now.AddHours(-3) },
+                new PriceLog { ProducerId = r4aFarmer.Id, CropId = crops["Tomato"].Id, PricePerKg = 50, City = "Lucena City", Region = "Region IV-A", Status = "Active", CreatedAt = now.AddHours(-3) },
                 new PriceLog { ProducerId = r4aFarmer.Id, CropId = crops["Tomato"].Id, PricePerKg = 55, City = "Tagaytay", Region = "Region IV-A", Status = "Active", CreatedAt = now.AddHours(-1) },
                 new PriceLog { ProducerId = admin.Id, CropId = crops["Tomato"].Id, PricePerKg = 78, City = "Quezon City", Region = "NCR", Status = "Active", CreatedAt = now.AddHours(-2) }
             );

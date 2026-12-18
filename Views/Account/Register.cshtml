@@ -1,0 +1,124 @@
+@model FarmSpect.ViewModels.RegisterViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Register";
+    var regions = ViewBag.Regions as List<string> ?? new List<string> { "CAR", "Region III", "Region IV-A", "NCR" };
+    var citiesByRegion = ViewBag.CitiesByRegion as Dictionary<string, List<string>> ?? new();
+    var citiesJson = JsonSerializer.Serialize(citiesByRegion);
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <h1 class="h4 fw-bold mb-1">Create an account</h1>
+        <p class="text-muted small mb-3">New Producer accounts start as Pending until approved by an Admin.</p>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form asp-action="Register" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Role" class="form-label fw-semibold"></label>
+                        <select id="roleSelect" asp-for="Role" class="form-select">
+                            <option value="Producer">Producer (Farmer - Requires Admin Verification)</option>
+                            <option value="Buyer">Viewer / Buyer</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label fw-semibold"></label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="MobileNumber" class="form-label fw-semibold"></label>
+                        <input asp-for="MobileNumber" class="form-control" placeholder="09171234567" />
+                        <span asp-validation-for="MobileNumber" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                            <label asp-for="Region" class="form-label fw-semibold"></label>
+                            <select id="regRegion" asp-for="Region" class="form-select">
+                                @foreach (var r in regions)
+                                {
+                                    <option value="@r">@r</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="City" class="form-label fw-semibold"></label>
+                            <select id="regCity" asp-for="City" class="form-select" data-initial="@Model.City"></select>
+                        </div>
+                    </div>
+
+                    <div id="validIdGroup" class="mb-3">
+                        <label asp-for="ValidIdFile" class="form-label fw-semibold"></label>
+                        <input asp-for="ValidIdFile" type="file" accept=".jpg,.jpeg,.png,.pdf" class="form-control" />
+                        <span asp-validation-for="ValidIdFile" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-2 mb-4">
+                        <div class="col-sm-6">
+                            <label asp-for="Password" class="form-label fw-semibold"></label>
+                            <input asp-for="Password" class="form-control" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="ConfirmPassword" class="form-label fw-semibold"></label>
+                            <input asp-for="ConfirmPassword" class="form-control" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 mb-2" style="background-color:#1b6b3a;border-color:#1b6b3a;">Register</button>
+                    <div class="text-center small">
+                        <a asp-action="Login" class="text-decoration-none">Already have an account? Log in</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const citiesByRegion = @Html.Raw(citiesJson);
+        const regionSel = document.getElementById("regRegion");
+        const citySel = document.getElementById("regCity");
+        const roleSel = document.getElementById("roleSelect");
+        const idGroup = document.getElementById("validIdGroup");
+
+        function syncCities() {
+            const list = citiesByRegion[regionSel.value] || [];
+            const initial = citySel.dataset.initial || "";
+            citySel.innerHTML = "";
+            list.forEach(c => {
+                const opt = document.createElement("option");
+                opt.value = c;
+                opt.textContent = c;
+                if (c === initial) opt.selected = true;
+                citySel.appendChild(opt);
+            });
+            citySel.dataset.initial = "";
+        }
+
+        function syncIdField() {
+            idGroup.style.display = roleSel.value === "Producer" ? "block" : "none";
+        }
+
+        regionSel.addEventListener("change", syncCities);
+        roleSel.addEventListener("change", syncIdField);
+        syncCities();
+        syncIdField();
+    </script>
+}

@@ -1,4 +1,5 @@
 ﻿@inject FarmSpect.Services.LocalizationService Loc
+@inject Microsoft.AspNetCore.Identity.UserManager<FarmSpect.Models.ApplicationUser> UserManager
 <!DOCTYPE html>
 <html lang="en">
 
@@ -40,6 +41,25 @@
 
     <!-- Main Mobile-First Content Area -->
     <main role="main" class="container fs-app-width py-3 fs-main-content">
+        @{
+    var currentUser = User.Identity?.IsAuthenticated == true
+        ? await UserManager.GetUserAsync(User)
+        : null;
+}
+@if (TempData["Success"] is string okMsg)
+{
+    <div class="alert alert-success alert-dismissible fade show small" role="alert">
+        @okMsg
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@if (currentUser != null && User.IsInRole("Producer") && currentUser.VerificationStatus == "Pending")
+{
+    <div class="alert alert-warning d-flex align-items-center gap-2 small" role="alert">
+        <i class="bi bi-hourglass-split"></i>
+        <span>Your producer account is <strong>Pending Verification</strong>. An Admin needs to approve your ID before you can log prices.</span>
+    </div>
+}
         @RenderBody()
     </main>
 
