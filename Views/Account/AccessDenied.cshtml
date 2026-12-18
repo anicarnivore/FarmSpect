@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="card border-0 shadow-sm text-center p-5 my-4">
+    <h1 class="h4 fw-bold mb-2">Access Restricted</h1>
+    <p class="text-muted small mb-4">Your current role does not have permission to open this page.</p>
+    <div class="d-flex justify-content-center gap-2">
+        <a asp-controller="PriceLogs" asp-action="Index" class="btn btn-success btn-sm" style="background-color:#1b6b3a;border-color:#1b6b3a;">Go to Price Board</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm">Back to Home</a>
+    </div>
+</div>
