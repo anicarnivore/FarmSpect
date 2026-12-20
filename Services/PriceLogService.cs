@@ -1,6 +1,7 @@
 ﻿using FarmSpect.Data;
 using Microsoft.EntityFrameworkCore;
 using FarmSpect.ViewModels;
+using FarmSpect.Models;
 
 namespace FarmSpect.Services
 {
@@ -45,6 +46,80 @@ namespace FarmSpect.Services
                 Language = lang == "TL" ? "TL" : "EN",
                 Logs = logs
             };
+        }
+
+        public async Task<List<CropOptionViewModel>> GetCropOptionsAsync()
+        {
+            return await _context.Crops
+                .AsNoTracking()
+                .OrderBy(c => c.Id)
+                .Select(c => new CropOptionViewModel
+                {
+                    Id = c.Id,
+                    NameEn = c.NameEn,
+                    NameTl = c.NameTl,
+                    Category = c.Category
+                })
+                .ToListAsync();
+        }
+
+        public async Task<(bool Success, bool IsFlagged, string? ErrorMessage)> CreatePriceLogAsync(
+            CreatePriceLogViewModel model,
+            string producerId)
+        {
+            var crop = await _context.Crops
+                .AsNoTracking()
+                .FirstOrDefaultAsync(c => c.Id == model.CropId);
+
+            if (crop == null)
+            {
+                return (false, false, "Selected crop was not found.");
+            }
+
+            if (!PhilippineLocations.RegionsAndCities.TryGetValue(model.Region, out var validCities) ||
+                !validCities.Contains(model.City))
+            {
+                return (false, false, "Please select a valid region and city.");
+            }
+
+            // Outlier check: use Crop baseline if < 3 verified regional logs; otherwise compare to regional AVG
+            var regionalPrices = await _context.PriceLogs
+                .AsNoTracking()
+                .Where(p => p.CropId == model.CropId &&
+                            p.Region == model.Region &&
+                            p.Status == "Active" &&
+                            !p.IsFlaggedOutlier)
+                .Select(p => p.PricePerKg)
+                .ToListAsync();
+
+            bool isOutlier;
+            if (regionalPrices.Count < 3)
+            {
+                isOutlier = model.PricePerKg < crop.BaselineMin || model.PricePerKg > crop.BaselineMax;
+            }
+            else
+            {
+                var regionalAvg = regionalPrices.Average();
+                isOutlier = model.PricePerKg < Math.Round(regionalAvg * 0.5m, 2) ||
+                            model.PricePerKg > Math.Round(regionalAvg * 2.0m, 2);
+            }
+
+            var log = new PriceLog
+            {
+                ProducerId = producerId,
+                CropId = model.CropId,
+                PricePerKg = Math.Round(model.PricePerKg, 2),
+                Region = model.Region,
+                City = model.City,
+                IsFlaggedOutlier = isOutlier,
+                Status = isOutlier ? "Flagged" : "Active",
+                CreatedAt = DateTime.UtcNow
+            };
+
+            _context.PriceLogs.Add(log);
+            await _context.SaveChangesAsync();
+
+            return (true, isOutlier, null);
         }
     }
 }

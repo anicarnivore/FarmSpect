@@ -80,7 +80,18 @@ public class LocalizationService
         ["Offer_AboveLabel"] = "Above AVG by",
         ["Offer_FairFloorLabel"] = "Recommended Fair Floor",
         ["Offer_ExportBtn"] = "Export Price Summary Card",
-        ["Offer_ExportReady"] = "Timestamped PNG card downloaded!"
+        ["Offer_ExportReady"] = "Timestamped PNG card downloaded!",
+
+        // Create Price Log 
+        ["Log_CreateTitle"] = "Log Farmgate Price",
+        ["Log_CreateSubtitle"] = "Record a verified crop transaction to update regional market analytics.",
+        ["Log_Crop"] = "Crop",
+        ["Log_PricePerKg"] = "Price per kg (₱)",
+        ["Log_SubmitBtn"] = "Submit Price Log",
+        ["Log_PendingWarning"] = "Your producer account is currently pending admin verification. You can log prices once approved.",
+        ["Log_RejectedWarning"] = "Your producer verification was not approved. Please contact an administrator.",
+        ["Log_Success"] = "Price log recorded and added to regional analytics!",
+        ["Log_FlaggedWarning"] = "Your price log was saved, but flagged as an outlier for admin review."
     };
 
     private static readonly Dictionary<string, string> _tl = new()
@@ -158,7 +169,18 @@ public class LocalizationService
         ["Offer_AboveLabel"] = "Mas mataas sa AVG nang",
         ["Offer_FairFloorLabel"] = "Inirerekomendang Patas na Presyo",
         ["Offer_ExportBtn"] = "I-download ang Price Summary Card",
-        ["Offer_ExportReady"] = "Na-download na ang timestamped PNG card!"
+        ["Offer_ExportReady"] = "Na-download na ang timestamped PNG card!",
+
+        // Create Price Log 
+        ["Log_CreateTitle"] = "Magtala ng Presyo ng Ani",
+        ["Log_CreateSubtitle"] = "Magtala ng beripikadong presyo upang ma-update ang pagsusuri sa rehiyon.",
+        ["Log_Crop"] = "Pananim",
+        ["Log_PricePerKg"] = "Presyo bawat kilo (₱)",
+        ["Log_SubmitBtn"] = "Isumite ang Tala",
+        ["Log_PendingWarning"] = "Kasalukuyang nakabinbin ang beripikasyon ng iyong account. Maaari kang magtala kapag naaprubahan na ng admin.",
+        ["Log_RejectedWarning"] = "Hindi naaprubahan ang iyong beripikasyon. Makipag-ugnayan sa administrator.",
+        ["Log_Success"] = "Naitala na ang presyo at naidagdag sa pagsusuri ng rehiyon!",
+        ["Log_FlaggedWarning"] = "Nai-save ang iyong tala ngunit minarkahan bilang outlier para suriin ng admin."
     };
 
     public LocalizationService(IHttpContextAccessor httpContextAccessor)

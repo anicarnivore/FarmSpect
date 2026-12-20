@@ -42,24 +42,39 @@
     <!-- Main Mobile-First Content Area -->
     <main role="main" class="container fs-app-width py-3 fs-main-content">
         @{
-    var currentUser = User.Identity?.IsAuthenticated == true
-        ? await UserManager.GetUserAsync(User)
-        : null;
-}
-@if (TempData["Success"] is string okMsg)
-{
-    <div class="alert alert-success alert-dismissible fade show small" role="alert">
-        @okMsg
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-}
-@if (currentUser != null && User.IsInRole("Producer") && currentUser.VerificationStatus == "Pending")
-{
-    <div class="alert alert-warning d-flex align-items-center gap-2 small" role="alert">
-        <i class="bi bi-hourglass-split"></i>
-        <span>Your producer account is <strong>Pending Verification</strong>. An Admin needs to approve your ID before you can log prices.</span>
-    </div>
-}
+            var currentUser = User.Identity?.IsAuthenticated == true
+                ? await UserManager.GetUserAsync(User)
+                : null;
+        }
+        @if (TempData["Success"] is string okMsg)
+        {
+            <div class="alert alert-success alert-dismissible fade show small" role="alert">
+                @okMsg
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        @* CHANGED: Added Warning & Error TempData alerts for outlier flags and errors *@
+        @if (TempData["Warning"] is string warnMsg)
+        {
+            <div class="alert alert-warning alert-dismissible fade show small" role="alert">
+                @warnMsg
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        @if (TempData["Error"] is string errMsg)
+        {
+            <div class="alert alert-danger alert-dismissible fade show small" role="alert">
+                @errMsg
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        @if (currentUser != null && User.IsInRole("Producer") && currentUser.VerificationStatus == "Pending")
+        {
+            <div class="alert alert-warning d-flex align-items-center gap-2 small" role="alert">
+                <i class="bi bi-hourglass-split"></i>
+                <span>Your producer account is <strong>Pending Verification</strong>. An Admin needs to approve your ID before you can log prices.</span>
+            </div>
+        }
         @RenderBody()
     </main>
 
@@ -77,9 +92,11 @@
                 <span>@Loc.T("Nav_Shop")</span>
             </a>
 
-            @if (User.IsInRole("Producer"))
+            @* CHANGED: Wired Log Price to PriceLogs/Create for Producer and Admin *@
+            @if (User.IsInRole("Producer") || User.IsInRole("Admin"))
             {
-                <a class="fs-nav-item" href="#" onclick="alert('Price Logging coming in Milestone 2!'); return false;">
+                <a class="fs-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "PriceLogs" ? "active" : "")"
+                   asp-controller="PriceLogs" asp-action="Create">
                     <i class="bi bi-plus-circle"></i>
                     <span>@Loc.T("Nav_LogPrice")</span>
                 </a>
