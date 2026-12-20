@@ -1,0 +1,100 @@
+﻿@model FarmSpect.ViewModels.EditPriceLogViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = Loc.T("Log_EditTitle");
+    var citiesJson = JsonSerializer.Serialize(Model.CitiesByRegion);
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h1 class="h4 fw-bold mb-0 text-dark">@Loc.T("Log_EditTitle")</h1>
+            <a asp-action="MyLogs" class="btn btn-outline-secondary btn-sm">@Loc.T("Log_ViewMyLogs")</a>
+        </div>
+
+        <div class="card border-0 shadow-sm fs-card-rounded">
+            <div class="card-body p-4">
+                <form asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="CropId" class="form-label fw-semibold small">@Loc.T("Log_Crop")</label>
+                        <select asp-for="CropId" class="form-select fs-select">
+                            @foreach (var crop in Model.Crops)
+                            {
+                                var label = Loc.IsTagalog ? crop.NameTl : crop.NameEn;
+                                var alt = Loc.IsTagalog ? crop.NameEn : crop.NameTl;
+                                var text = string.Equals(label, alt, StringComparison.OrdinalIgnoreCase)
+                                    ? label
+                                    : $"{label} / {alt}";
+                                <option value="@crop.Id">@text</option>
+                            }
+                        </select>
+                        <span asp-validation-for="CropId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PricePerKg" class="form-label fw-semibold small">@Loc.T("Log_PricePerKg")</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white fw-semibold text-success">₱</span>
+                            <input asp-for="PricePerKg" type="number" step="0.01" min="0.01" class="form-control" />
+                        </div>
+                        <span asp-validation-for="PricePerKg" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-2 mb-4">
+                        <div class="col-sm-6">
+                            <label asp-for="Region" class="form-label fw-semibold small">@Loc.T("Analytics_Region")</label>
+                            <select id="editRegion" asp-for="Region" class="form-select fs-select">
+                                @foreach (var r in Model.AvailableRegions)
+                                {
+                                    <option value="@r">@r</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="City" class="form-label fw-semibold small">@Loc.T("Analytics_City")</label>
+                            <select id="editCity" asp-for="City" class="form-select fs-select" data-initial="@Model.City"></select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                        <i class="bi bi-check-circle me-1"></i>@Loc.T("Log_SaveChanges")
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script id="editCitiesData" type="application/json">@Html.Raw(citiesJson)</script>
+    <script>
+        const citiesEl = document.getElementById("editCitiesData");
+        const citiesByRegion = citiesEl ? JSON.parse(citiesEl.textContent || "{}") : {};
+        const regionSel = document.getElementById("editRegion");
+        const citySel = document.getElementById("editCity");
+
+        if (regionSel && citySel) {
+            function syncCities() {
+                const list = citiesByRegion[regionSel.value] || [];
+                const initial = citySel.dataset.initial || "";
+                citySel.innerHTML = "";
+                list.forEach(c => {
+                    const opt = document.createElement("option");
+                    opt.value = c;
+                    opt.textContent = c;
+                    if (c === initial) opt.selected = true;
+                    citySel.appendChild(opt);
+                });
+                citySel.dataset.initial = "";
+            }
+
+            regionSel.addEventListener("change", syncCities);
+            syncCities();
+        }
+    </script>
+}

@@ -91,7 +91,25 @@ public class LocalizationService
         ["Log_PendingWarning"] = "Your producer account is currently pending admin verification. You can log prices once approved.",
         ["Log_RejectedWarning"] = "Your producer verification was not approved. Please contact an administrator.",
         ["Log_Success"] = "Price log recorded and added to regional analytics!",
-        ["Log_FlaggedWarning"] = "Your price log was saved, but flagged as an outlier for admin review."
+        ["Log_FlaggedWarning"] = "Your price log was saved, but flagged as an outlier for admin review.",
+
+        // My Logs & Edit/Delete (Slice 4)
+        ["Log_MyLogsTitle"] = "My Price Logs",
+        ["Log_MyLogsSubtitle"] = "You can edit or delete your logs within 24 hours of submission.",
+        ["Log_ViewMyLogs"] = "My Logs",
+        ["Log_NoLogsYet"] = "You haven't recorded any price logs yet.",
+        ["Log_EditTitle"] = "Edit Price Log",
+        ["Log_SaveChanges"] = "Save Changes",
+        ["Log_EditBtn"] = "Edit",
+        ["Log_DeleteBtn"] = "Delete",
+        ["Log_Locked"] = "Locked (>24h)",
+        ["Log_Status_Active"] = "Active",
+        ["Log_Status_Flagged"] = "Flagged",
+        ["Log_UpdateSuccess"] = "Price log updated successfully!",
+        ["Log_UpdateFlagged"] = "Price log updated, but flagged as an outlier for admin review.",
+        ["Log_DeleteSuccess"] = "Price log deleted.",
+        ["Log_WindowExpired"] = "This log can no longer be edited or deleted (24-hour window expired).",
+        ["Log_DeleteConfirm"] = "Delete this price log? It will be removed from regional analytics."
     };
 
     private static readonly Dictionary<string, string> _tl = new()
@@ -180,7 +198,25 @@ public class LocalizationService
         ["Log_PendingWarning"] = "Kasalukuyang nakabinbin ang beripikasyon ng iyong account. Maaari kang magtala kapag naaprubahan na ng admin.",
         ["Log_RejectedWarning"] = "Hindi naaprubahan ang iyong beripikasyon. Makipag-ugnayan sa administrator.",
         ["Log_Success"] = "Naitala na ang presyo at naidagdag sa pagsusuri ng rehiyon!",
-        ["Log_FlaggedWarning"] = "Nai-save ang iyong tala ngunit minarkahan bilang outlier para suriin ng admin."
+        ["Log_FlaggedWarning"] = "Nai-save ang iyong tala ngunit minarkahan bilang outlier para suriin ng admin.",
+
+        // My Logs & Edit/Delete (Slice 4)
+        ["Log_MyLogsTitle"] = "Mga Tala Ko ng Presyo",
+        ["Log_MyLogsSubtitle"] = "Maaari mong i-edit o burahin ang iyong tala sa loob ng 24 oras.",
+        ["Log_ViewMyLogs"] = "Mga Tala Ko",
+        ["Log_NoLogsYet"] = "Wala ka pang naitalang presyo.",
+        ["Log_EditTitle"] = "I-edit ang Tala ng Presyo",
+        ["Log_SaveChanges"] = "I-save ang Pagbabago",
+        ["Log_EditBtn"] = "I-edit",
+        ["Log_DeleteBtn"] = "Burahin",
+        ["Log_Locked"] = "Naka-lock (>24h)",
+        ["Log_Status_Active"] = "Aktibo",
+        ["Log_Status_Flagged"] = "Minarkahan",
+        ["Log_UpdateSuccess"] = "Matagumpay na na-update ang tala ng presyo!",
+        ["Log_UpdateFlagged"] = "Na-update ang tala ngunit minarkahan bilang outlier para suriin ng admin.",
+        ["Log_DeleteSuccess"] = "Nabura na ang tala ng presyo.",
+        ["Log_WindowExpired"] = "Hindi na maaaring i-edit o burahin ang talang ito (lampas na sa 24 oras).",
+        ["Log_DeleteConfirm"] = "Burahin ang talang ito? Aalisin ito sa pagsusuri ng rehiyon."
     };
 
     public LocalizationService(IHttpContextAccessor httpContextAccessor)
