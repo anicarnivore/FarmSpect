@@ -29,6 +29,7 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<LocalizationService>();
 
 builder.Services.AddScoped<FarmSpect.Services.PriceLogService>();
+builder.Services.AddScoped<FarmSpect.Services.AnalyticsService>();
 
 var app = builder.Build();
 

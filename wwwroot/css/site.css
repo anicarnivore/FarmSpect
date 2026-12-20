@@ -96,3 +96,248 @@ body {
 input, select, textarea {
     font-size: 16px !important;
 }
+
+/* ===== Analytics Dashboard (Slice 5) ===== */
+.fs-card-rounded {
+    border-radius: 14px;
+}
+
+.fs-select {
+    border-color: #dbe3df;
+    border-radius: 10px;
+}
+
+.fs-select:focus {
+    border-color: var(--fs-primary);
+    box-shadow: 0 0 0 0.2rem rgba(27, 107, 58, 0.15);
+}
+
+.fs-tab-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: #eef3f0;
+    padding: 4px;
+    border-radius: 12px;
+}
+
+.fs-tab-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 8px 6px;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+}
+
+.fs-tab-btn i {
+    font-size: 1rem;
+}
+
+.fs-tab-btn.active {
+    background: #ffffff;
+    color: var(--fs-primary);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.fs-kpi-card {
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.fs-kpi-min,
+.fs-kpi-max {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+}
+
+.fs-kpi-avg {
+    background: linear-gradient(145deg, #1b6b3a, #14532d);
+    color: #ffffff;
+}
+
+.fs-kpi-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    opacity: 0.78;
+}
+
+.fs-kpi-value {
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 2px 0;
+}
+
+.fs-kpi-unit {
+    font-size: 0.7rem;
+    opacity: 0.72;
+}
+
+.fs-spread-card {
+    border-left: 4px solid var(--fs-primary) !important;
+}
+
+.fs-spread-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    background: #f8faf9;
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.fs-spread-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.fs-spread-arrow {
+    color: var(--fs-primary);
+    font-size: 1.1rem;
+}
+
+/* Visual MIN-AVG-MAX Range Bar */
+.fs-range-track {
+    position: relative;
+    height: 12px;
+    background: #e9efec;
+    border-radius: 999px;
+}
+
+.fs-range-empty {
+    background: repeating-linear-gradient(
+        45deg,
+        #eef2f0,
+        #eef2f0 6px,
+        #e2e8f0 6px,
+        #e2e8f0 12px
+    );
+}
+
+.fs-range-bar {
+    position: absolute;
+    top: 2px;
+    height: 8px;
+    border-radius: 999px;
+    background: #86efac;
+}
+
+.fs-range-bar-ncr {
+    background: #fde68a;
+}
+
+.fs-range-avg-dot {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--fs-primary);
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    transform: translate(-50%, -50%);
+}
+
+.fs-range-dot-ncr {
+    background: #b45309;
+}
+
+.fs-analytics-table th {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.fs-analytics-table td {
+    font-size: 0.84rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+}
+
+.fs-empty-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #eef3f0;
+    color: var(--fs-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+/* Offer Checker Verdict Tiers (Image 3) */
+.fs-verdict-box {
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid transparent;
+}
+
+.fs-verdict-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #ffffff;
+}
+
+.fs-verdict-below {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #7f1d1d;
+}
+
+.fs-verdict-below .fs-verdict-pill {
+    background: #dc2626;
+}
+
+.fs-verdict-fair {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #78350f;
+}
+
+.fs-verdict-fair .fs-verdict-pill {
+    background: #d97706;
+}
+
+.fs-verdict-strong {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #14532d;
+}
+
+.fs-verdict-strong .fs-verdict-pill {
+    background: #15803d;
+}
+
+@media (min-width: 576px) {
+    .fs-tab-btn {
+        flex-direction: row;
+        gap: 6px;
+        font-size: 0.84rem;
+        padding: 9px 10px;
+    }
+
+    .fs-kpi-value {
+        font-size: 1.38rem;
+    }
+}
