@@ -104,7 +104,8 @@
 
             @if (User.IsInRole("Admin"))
             {
-                <a class="fs-nav-item" href="#" onclick="alert('Admin Panel coming in Milestone 4!'); return false;">
+                <a class="fs-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Admin" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Index">
                     <i class="bi bi-shield-check"></i>
                     <span>@Loc.T("Nav_Admin")</span>
                 </a>

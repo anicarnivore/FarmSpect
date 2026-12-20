@@ -1,0 +1,119 @@
+﻿@model FarmSpect.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container py-3 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 fw-bold text-success mb-0">Admin Control Panel</h2>
+        <span class="badge bg-success">@Model.PendingProducers.Count Pending</span>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- #1: Pending Producer Verification Queue -->
+    <div class="mb-4">
+        <h3 class="h5 fw-bold mb-3">Pending Producer Requests</h3>
+
+        @if (!Model.PendingProducers.Any())
+        {
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center text-muted py-4">
+                    No pending producer requests right now.
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="d-flex flex-column gap-3">
+                @foreach (var producer in Model.PendingProducers)
+                {
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title mb-1 fw-bold">@producer.FullName</h5>
+                            <p class="card-text small text-muted mb-2">
+                                @producer.MobileNumber &bull; @producer.City, @producer.Region
+                            </p>
+
+                            @if (!string.IsNullOrEmpty(producer.ValidIdPath))
+                            {
+                                <div class="mb-3">
+                                    <a asp-action="ViewValidId" asp-route-userId="@producer.UserId" target="_blank"
+                                       class="btn btn-sm btn-outline-secondary">
+                                        View Valid ID
+                                    </a>
+                                </div>
+                            }
+
+                            <div class="d-flex gap-2">
+                                <form asp-action="ApproveProducer" method="post" class="flex-fill">
+                                    <input type="hidden" name="userId" value="@producer.UserId" />
+                                    <button type="submit" class="btn btn-success btn-sm w-100">Approve</button>
+                                </form>
+
+                                <form asp-action="RejectProducer" method="post" class="flex-fill">
+                                    <input type="hidden" name="userId" value="@producer.UserId" />
+                                    <button type="submit" class="btn btn-outline-danger btn-sm w-100">Reject</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- #2: Price Log Moderation & Outlier Removal -->
+    <div>
+        <h3 class="h5 fw-bold mb-3">Submitted Price Logs</h3>
+
+        @if (!Model.PriceLogs.Any())
+        {
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center text-muted py-4">
+                    No active price logs found.
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="d-flex flex-column gap-2">
+                @foreach (var log in Model.PriceLogs)
+                {
+                    <div class="card border-0 shadow-sm @(log.IsFlaggedOutlier ? "border-start border-danger border-4" : "")">
+                        <div class="card-body py-2 px-3 d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-bold">
+                                    @log.CropName — ₱@log.PricePerKg.ToString("N2")/kg
+                                    @if (log.IsFlaggedOutlier)
+                                    {
+                                        <span class="badge bg-danger ms-1">Outlier</span>
+                                    }
+                                </div>
+                                <div class="small text-muted">
+                                    @log.City, @log.Region &bull; by @log.ProducerName
+                                </div>
+                                <div class="small text-muted">
+                                    @log.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy h:mm tt")
+                                </div>
+                            </div>
+
+                            <form asp-action="RemovePriceLog" method="post"
+                                  onsubmit="return confirm('Remove this price log from the board?');">
+                                <input type="hidden" name="logId" value="@log.Id" />
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
