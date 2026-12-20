@@ -9,8 +9,15 @@
 
 <div class="row justify-content-center">
     <div class="col-md-7 col-lg-6">
-        <h1 class="h4 fw-bold mb-1 text-dark">@Loc.T("Log_CreateTitle")</h1>
-        <p class="text-muted small mb-3">@Loc.T("Log_CreateSubtitle")</p>
+        <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
+            <div>
+                <h1 class="h4 fw-bold mb-1 text-dark">@Loc.T("Log_CreateTitle")</h1>
+                <p class="text-muted small mb-0">@Loc.T("Log_CreateSubtitle")</p>
+            </div>
+            <a asp-action="MyLogs" class="btn btn-outline-success btn-sm fw-semibold text-nowrap">
+                <i class="bi bi-journal-text me-1"></i>@Loc.T("Log_ViewMyLogs")
+            </a>
+        </div>
 
         @if (!canLog)
         {
