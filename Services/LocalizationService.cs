@@ -109,7 +109,37 @@ public class LocalizationService
         ["Log_UpdateFlagged"] = "Price log updated, but flagged as an outlier for admin review.",
         ["Log_DeleteSuccess"] = "Price log deleted.",
         ["Log_WindowExpired"] = "This log can no longer be edited or deleted (24-hour window expired).",
-        ["Log_DeleteConfirm"] = "Delete this price log? It will be removed from regional analytics."
+        ["Log_DeleteConfirm"] = "Delete this price log? It will be removed from regional analytics.",
+
+        // Admin Control Panel (Slice 6)
+        ["Admin_Title"] = "Admin Control Panel",
+        ["Admin_PendingBadge"] = "Pending",
+        ["Admin_PendingSection"] = "Pending Producer Requests",
+        ["Admin_NoPending"] = "No pending producer requests right now.",
+        ["Admin_ViewIdBtn"] = "View Valid ID",
+        ["Admin_ApproveBtn"] = "Approve",
+        ["Admin_RejectBtn"] = "Reject",
+        ["Admin_LogsSection"] = "Submitted Price Logs",
+        ["Admin_NoLogs"] = "No active price logs found.",
+        ["Admin_OutlierBadge"] = "Outlier",
+        ["Admin_RemoveBtn"] = "Remove",
+        ["Admin_RemoveConfirm"] = "Remove this price log from the board?",
+        ["Admin_By"] = "by",
+        ["Admin_ApproveSuccess"] = "Producer verified successfully.",
+        ["Admin_RejectSuccess"] = "Producer request rejected.",
+        ["Admin_RemoveSuccess"] = "Price log removed.",
+
+        // Identity Account Manage
+        ["Manage_Header"] = "Manage your account",
+        ["Manage_Subheader"] = "Change your account settings",
+        ["Manage_Nav_Profile"] = "Profile",
+        ["Manage_Nav_Email"] = "Email",
+        ["Manage_Nav_Password"] = "Password",
+        ["Manage_Nav_TwoFactor"] = "Two-factor authentication",
+        ["Manage_Nav_PersonalData"] = "Personal data",
+        ["Manage_Username"] = "Username",
+        ["Manage_PhoneNumber"] = "Phone number",
+        ["Manage_SaveBtn"] = "Save"
     };
 
     private static readonly Dictionary<string, string> _tl = new()
@@ -216,7 +246,37 @@ public class LocalizationService
         ["Log_UpdateFlagged"] = "Na-update ang tala ngunit minarkahan bilang outlier para suriin ng admin.",
         ["Log_DeleteSuccess"] = "Nabura na ang tala ng presyo.",
         ["Log_WindowExpired"] = "Hindi na maaaring i-edit o burahin ang talang ito (lampas na sa 24 oras).",
-        ["Log_DeleteConfirm"] = "Burahin ang talang ito? Aalisin ito sa pagsusuri ng rehiyon."
+        ["Log_DeleteConfirm"] = "Burahin ang talang ito? Aalisin ito sa pagsusuri ng rehiyon.",
+
+        // Admin Control Panel (Slice 6)
+        ["Admin_Title"] = "Panel ng Admin",
+        ["Admin_PendingBadge"] = "Nakabinbin",
+        ["Admin_PendingSection"] = "Mga Nakabinbing Kahilingan ng Magsasaka",
+        ["Admin_NoPending"] = "Walang nakabinbing kahilingan sa ngayon.",
+        ["Admin_ViewIdBtn"] = "Tingnan ang Valid ID",
+        ["Admin_ApproveBtn"] = "Aprubahan",
+        ["Admin_RejectBtn"] = "Tanggihan",
+        ["Admin_LogsSection"] = "Mga Naisumiteng Tala ng Presyo",
+        ["Admin_NoLogs"] = "Walang aktibong tala ng presyo.",
+        ["Admin_OutlierBadge"] = "Outlier",
+        ["Admin_RemoveBtn"] = "Alisin",
+        ["Admin_RemoveConfirm"] = "Alisin ang talang ito sa price board?",
+        ["Admin_By"] = "ni",
+        ["Admin_ApproveSuccess"] = "Matagumpay na na-beripika ang magsasaka.",
+        ["Admin_RejectSuccess"] = "Tinanggihan ang kahilingan ng magsasaka.",
+        ["Admin_RemoveSuccess"] = "Naalis na ang tala ng presyo.",
+
+        // Identity Account Manage (Slice 7)
+        ["Manage_Header"] = "Pamahalaan ang iyong account",
+        ["Manage_Subheader"] = "Baguhin ang mga setting ng iyong account",
+        ["Manage_Nav_Profile"] = "Profile",
+        ["Manage_Nav_Email"] = "Email",
+        ["Manage_Nav_Password"] = "Password",
+        ["Manage_Nav_TwoFactor"] = "Dalawang-hakbang na beripikasyon",
+        ["Manage_Nav_PersonalData"] = "Personal na datos",
+        ["Manage_Username"] = "Username",
+        ["Manage_PhoneNumber"] = "Numero ng telepono",
+        ["Manage_SaveBtn"] = "I-save"
     };
 
     public LocalizationService(IHttpContextAccessor httpContextAccessor)
