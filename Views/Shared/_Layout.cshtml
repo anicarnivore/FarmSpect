@@ -87,9 +87,10 @@
                 <span>@Loc.T("Nav_Analytics")</span>
             </a>
 
-            <a class="fs-nav-item" href="#" onclick="alert('Marketplace coming in Milestone 3!'); return false;">
-                <i class="bi bi-bag"></i>
-                <span>@Loc.T("Nav_Shop")</span>
+            <a class="fs-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Shop" ? "active" : "")"
+                asp-controller="Shop" asp-action="Index">
+                    <i class="bi bi-bag"></i>
+                    <span>@Loc.T("Nav_Shop")</span>
             </a>
 
             @* CHANGED: Wired Log Price to PriceLogs/Create for Producer and Admin *@
