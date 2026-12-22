@@ -4,6 +4,15 @@
 
 It helps farmers, buyers, and administrators track farmgate and market crop prices across Luzon (**CAR**, **Region III**, **Region IV-A**, and **NCR**).
 
+## Members
+| Name |
+| --- |
+| Antolin, Anicah Kim |
+| Boisilio, Jewelle Melody |
+| Monterey, Reine Arabelle |
+| Sevilla, Mark Elijah |
+
+
 ## Key Features
 
 - **Price Logging & Verification:** Verified producers can log crop prices (must be greater than `₱0`) with a **24-hour modifying window** and ownership checks. Logs outside normal ranges are flagged as outliers for review.
