@@ -46,8 +46,9 @@
                             @if (!string.IsNullOrEmpty(producer.ValidIdPath))
                             {
                                 <div class="mb-3">
-                                    <a href="@producer.ValidIdPath" target="_blank" class="btn btn-sm btn-outline-secondary">
-                                        @Loc.T("Admin_ViewIdBtn")
+                                    <a asp-action="ViewValidId" asp-route-userId="@producer.UserId" target="_blank"
+                                       class="btn btn-sm btn-outline-secondary">
+                                        View Valid ID
                                     </a>
                                 </div>
                             }

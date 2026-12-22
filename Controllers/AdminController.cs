@@ -8,10 +8,12 @@ namespace FarmSpect.Controllers
     public class AdminController : Controller
     {
         private readonly AdminService _adminService;
+        private readonly IWebHostEnvironment _env;
 
-        public AdminController(AdminService adminService)
+        public AdminController(AdminService adminService, IWebHostEnvironment env)
         {
             _adminService = adminService;
+            _env = env;
         }
 
         // GET: /Admin
@@ -55,6 +57,30 @@ namespace FarmSpect.Controllers
 
             TempData["SuccessMessage"] = "Price log removed.";
             return RedirectToAction(nameof(Index));
+        }
+
+                // GET: /Admin/ViewValidId?userId=...
+        [HttpGet]
+        public async Task<IActionResult> ViewValidId(string userId)
+        {
+            if (string.IsNullOrWhiteSpace(userId)) return NotFound();
+
+            var validIdPath = await _adminService.GetProducerValidIdPathAsync(userId);
+            if (string.IsNullOrWhiteSpace(validIdPath)) return NotFound();
+
+            var fileName = Path.GetFileName(validIdPath);
+            var fullPath = Path.Combine(_env.WebRootPath, "uploads", "ids", fileName);
+            if (!System.IO.File.Exists(fullPath)) return NotFound();
+
+            var contentType = Path.GetExtension(fileName).ToLowerInvariant() switch
+            {
+                ".jpg" or ".jpeg" => "image/jpeg",
+                ".png" => "image/png",
+                ".pdf" => "application/pdf",
+                _ => "application/octet-stream"
+            };
+
+            return PhysicalFile(fullPath, contentType);
         }
     }
 }

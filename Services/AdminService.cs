@@ -85,5 +85,13 @@ namespace FarmSpect.Services
             await _context.SaveChangesAsync();
             return true;
         }
+        public async Task<string?> GetProducerValidIdPathAsync(string userId)
+        {
+            return await _context.Users
+                .AsNoTracking()
+                .Where(u => u.Id == userId)
+                .Select(u => u.ValidIdPath)
+                .FirstOrDefaultAsync();
+        }
     }
 }

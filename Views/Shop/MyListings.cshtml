@@ -1,0 +1,75 @@
+@model List<FarmSpect.Models.HarvestListing>
+@{
+    ViewData["Title"] = "My Listings";
+    var isVerified = (bool)(ViewBag.IsVerified ?? false);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 fw-bold mb-0">My Harvest Listings</h1>
+        <a asp-action="Index" class="small text-decoration-none">← Back to Shop</a>
+    </div>
+    @if (isVerified)
+    {
+        <a asp-action="Create" class="btn btn-success btn-sm" style="background-color:#1b6b3a;border-color:#1b6b3a;">
+            <i class="bi bi-plus-lg"></i> Add Listing
+        </a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card border-0 shadow-sm text-center p-4">
+        <p class="text-muted mb-2">You haven't posted any harvest listings yet.</p>
+        @if (isVerified)
+        {
+            <a asp-action="Create" class="btn btn-success btn-sm" style="background-color:#1b6b3a;border-color:#1b6b3a;">Post Your First Listing</a>
+        }
+    </div>
+}
+else
+{
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light">
+                    <tr>
+                        <th>Crop / Title</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">@(item.Title ?? item.Crop?.NameEn)</div>
+                                <div class="text-muted">@item.Crop?.NameEn · @item.City, @item.Region</div>
+                            </td>
+                            <td>₱@item.PricePerKg.ToString("N2")/kg</td>
+                            <td>@item.StockKg.ToString("0.##") kg</td>
+                            <td>
+                                <span class="badge @(item.IsActive && item.StockKg > 0 ? "bg-success" : "bg-secondary")">
+                                    @(item.IsActive && item.StockKg > 0 ? "Active" : "Paused")
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Edit</a>
+                                <form asp-action="ToggleListing" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                        @(item.IsActive ? "Pause" : "Activate")
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

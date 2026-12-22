@@ -1,0 +1,93 @@
+@model FarmSpect.ViewModels.HarvestListingFormViewModel
+@{
+    ViewData["Title"] = Model.IsEdit ? "Edit Listing" : "Add Harvest Listing";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <a asp-action="MyListings" class="small text-decoration-none d-inline-block mb-2">← Back to My Listings</a>
+        <h1 class="h4 fw-bold mb-3">@ViewData["Title"]</h1>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form asp-action="@(Model.IsEdit ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="CropId" class="form-label fw-semibold"></label>
+                        <select asp-for="CropId" class="form-select">
+                            @foreach (var c in Model.Crops)
+                            {
+                                <option value="@c.Id">@c.NameEn (@c.NameTl)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label fw-semibold"></label>
+                        <input asp-for="Title" class="form-control" placeholder="e.g. Fresh Benguet Cabbage (Morning Harvest)" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                            <label asp-for="PricePerKg" class="form-label fw-semibold"></label>
+                            <input asp-for="PricePerKg" type="number" step="0.01" min="0.01" class="form-control" />
+                            <span asp-validation-for="PricePerKg" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="StockKg" class="form-label fw-semibold"></label>
+                            <input asp-for="StockKg" type="number" step="0.5" min="0" class="form-control" />
+                            <span asp-validation-for="StockKg" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                            <label asp-for="Region" class="form-label fw-semibold"></label>
+                            <select asp-for="Region" class="form-select">
+                                @foreach (var r in Model.Regions)
+                                {
+                                    <option value="@r">@r</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="City" class="form-label fw-semibold"></label>
+                            <input asp-for="City" class="form-control" />
+                            <span asp-validation-for="City" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="FulfillmentType" class="form-label fw-semibold"></label>
+                        <select asp-for="FulfillmentType" class="form-select">
+                            <option value="Both">Pickup or Delivery</option>
+                            <option value="Pickup">Pickup Only</option>
+                            <option value="Delivery">Delivery Only</option>
+                        </select>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label small">Show in Shop (active)</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100" style="background-color:#1b6b3a;border-color:#1b6b3a;">
+                        @(Model.IsEdit ? "Save Changes" : "Post Listing")
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
