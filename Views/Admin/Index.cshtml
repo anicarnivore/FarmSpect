@@ -1,13 +1,14 @@
 ﻿@model FarmSpect.ViewModels.AdminDashboardViewModel
+@inject FarmSpect.Services.LocalizationService Loc
 
 @{
-    ViewData["Title"] = "Admin Dashboard";
+    ViewData["Title"] = Loc.T("Admin_Title");
 }
 
-<div class="container py-3 mb-5">
+<div class="container py-3 mb-5 pb-5">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h4 fw-bold text-success mb-0">Admin Control Panel</h2>
-        <span class="badge bg-success">@Model.PendingProducers.Count Pending</span>
+        <h2 class="h4 fw-bold text-success mb-0">@Loc.T("Admin_Title")</h2>
+        <span class="badge bg-success">@Model.PendingProducers.Count @Loc.T("Admin_PendingBadge")</span>
     </div>
 
     @if (TempData["SuccessMessage"] != null)
@@ -20,13 +21,13 @@
 
     <!-- #1: Pending Producer Verification Queue -->
     <div class="mb-4">
-        <h3 class="h5 fw-bold mb-3">Pending Producer Requests</h3>
+        <h3 class="h5 fw-bold mb-3">@Loc.T("Admin_PendingSection")</h3>
 
         @if (!Model.PendingProducers.Any())
         {
             <div class="card border-0 shadow-sm">
                 <div class="card-body text-center text-muted py-4">
-                    No pending producer requests right now.
+                    @Loc.T("Admin_NoPending")
                 </div>
             </div>
         }
@@ -55,12 +56,12 @@
                             <div class="d-flex gap-2">
                                 <form asp-action="ApproveProducer" method="post" class="flex-fill">
                                     <input type="hidden" name="userId" value="@producer.UserId" />
-                                    <button type="submit" class="btn btn-success btn-sm w-100">Approve</button>
+                                    <button type="submit" class="btn btn-success btn-sm w-100">@Loc.T("Admin_ApproveBtn")</button>
                                 </form>
 
                                 <form asp-action="RejectProducer" method="post" class="flex-fill">
                                     <input type="hidden" name="userId" value="@producer.UserId" />
-                                    <button type="submit" class="btn btn-outline-danger btn-sm w-100">Reject</button>
+                                    <button type="submit" class="btn btn-outline-danger btn-sm w-100">@Loc.T("Admin_RejectBtn")</button>
                                 </form>
                             </div>
                         </div>
@@ -72,13 +73,13 @@
 
     <!-- #2: Price Log Moderation & Outlier Removal -->
     <div>
-        <h3 class="h5 fw-bold mb-3">Submitted Price Logs</h3>
+        <h3 class="h5 fw-bold mb-3">@Loc.T("Admin_LogsSection")</h3>
 
         @if (!Model.PriceLogs.Any())
         {
             <div class="card border-0 shadow-sm">
                 <div class="card-body text-center text-muted py-4">
-                    No active price logs found.
+                    @Loc.T("Admin_NoLogs")
                 </div>
             </div>
         }
@@ -94,11 +95,11 @@
                                     @log.CropName — ₱@log.PricePerKg.ToString("N2")/kg
                                     @if (log.IsFlaggedOutlier)
                                     {
-                                        <span class="badge bg-danger ms-1">Outlier</span>
+                                        <span class="badge bg-danger ms-1">@Loc.T("Admin_OutlierBadge")</span>
                                     }
                                 </div>
                                 <div class="small text-muted">
-                                    @log.City, @log.Region &bull; by @log.ProducerName
+                                    @log.City, @log.Region &bull; @Loc.T("Admin_By") @log.ProducerName
                                 </div>
                                 <div class="small text-muted">
                                     @log.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy h:mm tt")
@@ -106,9 +107,9 @@
                             </div>
 
                             <form asp-action="RemovePriceLog" method="post"
-                                  onsubmit="return confirm('Remove this price log from the board?');">
+                                  onsubmit="return confirm('@Loc.T("Admin_RemoveConfirm")');">
                                 <input type="hidden" name="logId" value="@log.Id" />
-                                <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                                <button type="submit" class="btn btn-outline-danger btn-sm">@Loc.T("Admin_RemoveBtn")</button>
                             </form>
                         </div>
                     </div>

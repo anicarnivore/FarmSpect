@@ -1,0 +1,32 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<FarmSpect.Models.ApplicationUser> SignInManager
+@inject FarmSpect.Services.LocalizationService Loc
+@{
+    var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
+    var activePage = ViewData["ActivePage"] as string
+        ?? System.IO.Path.GetFileNameWithoutExtension(ViewContext.ActionDescriptor.DisplayName);
+    string NavClass(string page) => string.Equals(activePage, page, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+}
+<ul class="nav nav-pills flex-column">
+    <li class="nav-item">
+        <a class="nav-link @NavClass("Index")" id="profile" asp-page="./Index">@Loc.T("Manage_Nav_Profile")</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @NavClass("Email")" id="email" asp-page="./Email">@Loc.T("Manage_Nav_Email")</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @NavClass("ChangePassword")" id="change-password" asp-page="./ChangePassword">@Loc.T("Manage_Nav_Password")</a>
+    </li>
+    @if (hasExternalLogins)
+    {
+        <li id="external-logins" class="nav-item">
+            <a id="external-login" class="nav-link @NavClass("ExternalLogins")" asp-page="./ExternalLogins">External logins</a>
+        </li>
+    }
+    <li class="nav-item">
+        <a class="nav-link @NavClass("TwoFactorAuthentication")" id="two-factor" asp-page="./TwoFactorAuthentication">@Loc.T("Manage_Nav_TwoFactor")</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @NavClass("PersonalData")" id="personal-data" asp-page="./PersonalData">@Loc.T("Manage_Nav_PersonalData")</a>
+    </li>
+</ul>
