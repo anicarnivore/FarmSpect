@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="FarmSpect.Tests/FarmSpect.Tests.csproj" />
   <Project Path="FarmSpect.csproj" />
 </Solution>
