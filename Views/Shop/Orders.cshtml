@@ -1,0 +1,142 @@
+@model FarmSpect.ViewModels.ShopOrdersViewModel
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 fw-bold mb-0">Shop Orders</h1>
+    <a asp-action="Index" class="btn btn-outline-success btn-sm">← Back to Shop</a>
+</div>
+
+<h2 class="h6 fw-bold mb-2">My Purchases</h2>
+@if (!Model.Purchases.Any())
+{
+    <div class="card border-0 shadow-sm p-3 mb-4 text-muted small">You haven't placed any orders yet.</div>
+}
+else
+{
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light">
+                    <tr>
+                        <th>Order</th>
+                        <th>Producer</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model.Purchases)
+                    {
+                        var first = o.OrderItems.FirstOrDefault();
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">#@o.Id · @first?.HarvestListing?.Crop?.NameEn</div>
+                                <div class="text-muted">@first?.QuantityKg.ToString("0.##") kg · @o.FulfillmentType · @o.PaymentMethod</div>
+                            </td>
+                            <td>@o.Producer?.FullName</td>
+                            <td class="fw-semibold">₱@o.TotalAmount.ToString("N2")</td>
+                            <td><span class="badge bg-secondary">@o.Status</span></td>
+                            <td class="text-end">
+                                @if (o.Status == "Pending")
+                                {
+                                    <form asp-action="CancelOrder" method="post" class="d-inline" onsubmit="return confirm('Cancel this order?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="orderId" value="@o.Id" />
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Cancel</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@if (Model.CanSell)
+{
+    <h2 class="h6 fw-bold mb-2">Incoming Orders (Sales)</h2>
+    @if (!Model.IncomingSales.Any())
+    {
+        <div class="card border-0 shadow-sm p-3 text-muted small">No incoming orders yet.</div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Order</th>
+                            <th>Buyer</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th class="text-end">Update</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var o in Model.IncomingSales)
+                        {
+                            var first = o.OrderItems.FirstOrDefault();
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">#@o.Id · @first?.HarvestListing?.Crop?.NameEn</div>
+                                    <div class="text-muted">@first?.QuantityKg.ToString("0.##") kg · @o.FulfillmentType · @o.PaymentMethod</div>
+                                    @if (!string.IsNullOrWhiteSpace(o.DeliveryAddress))
+                                    {
+                                        <div class="text-muted">@o.DeliveryAddress</div>
+                                    }
+                                </td>
+                                <td>@o.Buyer?.FullName</td>
+                                <td class="fw-semibold">₱@o.TotalAmount.ToString("N2")</td>
+                                <td><span class="badge bg-info text-dark">@o.Status</span></td>
+                                <td class="text-end">
+                                    @if (o.Status == "Pending")
+                                    {
+                                        <form asp-action="UpdateOrderStatus" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="orderId" value="@o.Id" />
+                                            <input type="hidden" name="status" value="Confirmed" />
+                                            <button type="submit" class="btn btn-outline-success btn-sm">Confirm</button>
+                                        </form>
+                                    }
+                                    else if (o.Status == "Confirmed")
+                                    {
+                                        <form asp-action="UpdateOrderStatus" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="orderId" value="@o.Id" />
+                                            <input type="hidden" name="status" value="Ready" />
+                                            <button type="submit" class="btn btn-outline-primary btn-sm">Mark Ready</button>
+                                        </form>
+                                    }
+                                    else if (o.Status == "Ready")
+                                    {
+                                        <form asp-action="UpdateOrderStatus" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="orderId" value="@o.Id" />
+                                            <input type="hidden" name="status" value="Completed" />
+                                            <button type="submit" class="btn btn-success btn-sm">Complete</button>
+                                        </form>
+                                    }
+                                    @if (o.Status != "Cancelled" && o.Status != "Completed")
+                                    {
+                                        <form asp-action="UpdateOrderStatus" method="post" class="d-inline" onsubmit="return confirm('Cancel this order and restore stock?');">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="orderId" value="@o.Id" />
+                                            <input type="hidden" name="status" value="Cancelled" />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">Cancel</button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+}

@@ -1,0 +1,120 @@
+@model FarmSpect.ViewModels.BuyListingViewModel
+@{
+    ViewData["Title"] = "Buy Harvest";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <a asp-action="Index" class="small text-decoration-none d-inline-block mb-2">← Back to Shop</a>
+
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body">
+                <span class="badge bg-success-subtle text-success mb-1">@Model.CropName</span>
+                <h1 class="h5 fw-bold mb-1">@Model.Title</h1>
+                @if (!string.IsNullOrWhiteSpace(Model.Description))
+                {
+                    <p class="small text-muted mb-2">@Model.Description</p>
+                }
+                <div class="small text-muted mb-2">
+                    <i class="bi bi-person-check"></i> @Model.ProducerName ·
+                    <i class="bi bi-geo-alt"></i> @Model.ProducerCity, @Model.ProducerRegion
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                    <span class="fw-bold text-success fs-5">₱@Model.PricePerKg.ToString("N2")/kg</span>
+                    <span class="small text-muted">@Model.AvailableStockKg.ToString("0.##") kg in stock</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <form asp-action="Buy" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="ListingId" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="QuantityKg" class="form-label fw-semibold"></label>
+                        <input id="qtyInput" asp-for="QuantityKg" type="number" step="0.5" min="0.5" max="@Model.AvailableStockKg" class="form-control" />
+                        <span asp-validation-for="QuantityKg" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                            <label asp-for="FulfillmentType" class="form-label fw-semibold"></label>
+                            <select id="fulfillmentSelect" asp-for="FulfillmentType" class="form-select">
+                                @if (Model.AllowedFulfillment == "Both" || Model.AllowedFulfillment == "Delivery")
+                                {
+                                    <option value="Delivery">Delivery</option>
+                                }
+                                @if (Model.AllowedFulfillment == "Both" || Model.AllowedFulfillment == "Pickup")
+                                {
+                                    <option value="Pickup">Pickup</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="PaymentMethod" class="form-label fw-semibold"></label>
+                            <select id="paymentSelect" asp-for="PaymentMethod" class="form-select">
+                                <option value="COD">Cash on Delivery (COD)</option>
+                                <option value="Pickup">Pay on Pickup</option>
+                                <option value="GCashMock">GCash (Mock Reference)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="addressGroup" class="mb-3">
+                        <label asp-for="DeliveryAddress" class="form-label fw-semibold"></label>
+                        <input asp-for="DeliveryAddress" class="form-control" placeholder="Street, Barangay, City, Region" />
+                        <span asp-validation-for="DeliveryAddress" class="text-danger small"></span>
+                    </div>
+
+                    <div id="refGroup" class="mb-3" style="display:none;">
+                        <label asp-for="PaymentReference" class="form-label fw-semibold"></label>
+                        <input asp-for="PaymentReference" class="form-control" placeholder="e.g. GC-123456" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Notes" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Notes" class="form-control" rows="2" placeholder="Optional pickup/delivery notes..."></textarea>
+                    </div>
+
+                    <div class="alert alert-light border d-flex justify-content-between align-items-center py-2 mb-3">
+                        <span class="small fw-semibold">Estimated Total</span>
+                        <span id="orderTotal" class="fw-bold text-success fs-5">₱@((Model.QuantityKg * Model.PricePerKg).ToString("N2"))</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100" style="background-color:#1b6b3a;border-color:#1b6b3a;">
+                        Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const unitPrice = @Model.PricePerKg.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        const qtyInput = document.getElementById("qtyInput");
+        const orderTotal = document.getElementById("orderTotal");
+        const fulfillmentSelect = document.getElementById("fulfillmentSelect");
+        const addressGroup = document.getElementById("addressGroup");
+        const paymentSelect = document.getElementById("paymentSelect");
+        const refGroup = document.getElementById("refGroup");
+
+        function updateTotal() {
+            const q = parseFloat(qtyInput.value) || 0;
+            orderTotal.textContent = "₱" + (q * unitPrice).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function syncFields() {
+            addressGroup.style.display = fulfillmentSelect.value === "Delivery" ? "block" : "none";
+            refGroup.style.display = paymentSelect.value === "GCashMock" ? "block" : "none";
+        }
+        qtyInput.addEventListener("input", updateTotal);
+        fulfillmentSelect.addEventListener("change", syncFields);
+        paymentSelect.addEventListener("change", syncFields);
+        syncFields();
+    </script>
+}
